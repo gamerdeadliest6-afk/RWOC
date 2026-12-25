@@ -6,7 +6,7 @@ import { useQuizSocketV2 } from "@/lib/useQuizSocketV2";
 import { motion } from "framer-motion";
 import { AlertCircle, CheckCircle, Clock, Loader2, Send, Wifi, WifiOff } from "lucide-react";
 import Link from "next/link";
-import { use, useEffect, useState } from "react";
+import { use, useEffect, useRef, useState } from "react";
 import { Button } from "../../../../../components/ui/button";
 import {
   Card,
@@ -27,6 +27,7 @@ export default function QuizDetailPage({ params }) {
   const [timeLeft, setTimeLeft] = useState(null);
   const [selectedOptionIndex, setSelectedOptionIndex] = useState(null);
   const [liveAnswerResult, setLiveAnswerResult] = useState(null);
+  const autoSubmittedRef = useRef(false);
 
   // Get team info for live quiz
   const team = typeof window !== 'undefined' ? JSON.parse(localStorage.getItem("team") || "{}") : {};
@@ -104,10 +105,11 @@ export default function QuizDetailPage({ params }) {
 
     return () => clearInterval(timer);
   }, [timeLeft]);
-  // Auto-submit when time runs out (static quizzes)
+    // Auto-submit when time runs out (static quizzes)
   useEffect(() => {
     if (quiz?.mode === "live") return;
-    if (timeLeft === 0 && !submitting && !success) {
+    if (timeLeft === 0 && !submitting && !success && !autoSubmittedRef.current) {
+      autoSubmittedRef.current = true;
       handleSubmit();
     }
   }, [timeLeft, submitting, success]);
@@ -187,23 +189,7 @@ export default function QuizDetailPage({ params }) {
     }
   };
 
-  // Timer countdown
-  useEffect(() => {
-    if (timeLeft === null || timeLeft <= 0) return;
-
-    const timer = setInterval(() => {
-      setTimeLeft((prev) => {
-        if (prev <= 1) {
-          // Auto-submit when timer expires
-          handleSubmit();
-          return 0;
-        }
-        return prev - 1;
-      });
-    }, 1000);
-
-    return () => clearInterval(timer);
-  }, [timeLeft, answers, slug, id]); // Added dependencies
+  
 
   const formatTime = (seconds) => {
     const mins = Math.floor(seconds / 60);
@@ -415,7 +401,7 @@ export default function QuizDetailPage({ params }) {
         </motion.div>
 
         {/* Timer */}
-        {timeLeft !== null && timeLeft > 0 && (
+        {timeLeft !== null && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
