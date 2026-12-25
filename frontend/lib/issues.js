@@ -54,8 +54,8 @@ export const issuesApi = {
     api.post(`/${eventSlug}/adjust-points`, data),
 
   // Admin: Toggle leaderboard publish
-  toggleLeaderboardPublish: (eventSlug) =>
-    api.put(`/${eventSlug}/leaderboard/publish`),
+  toggleLeaderboardPublish: (eventSlug, published) =>
+    api.put(`/${eventSlug}/leaderboard/publish`, { published }),
 };
 
 export default issuesApi;

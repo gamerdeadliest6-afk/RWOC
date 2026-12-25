@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const rawBaseUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000',
+  baseURL: rawBaseUrl.replace(/\/api\/?$/, '').replace(/\/$/, ''),
 });
 
 console.log('API BaseURL:', api.defaults.baseURL);

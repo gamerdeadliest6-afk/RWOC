@@ -49,12 +49,15 @@ export const quizzesApi = {
     api.get(`/${eventSlug}/quiz/${quizId}/team/${teamId}/answers`),
 
   // Admin: Toggle results publish
-  togglePublish: (eventSlug, quizId) =>
-    api.put(`/${eventSlug}/quiz/${quizId}/publish`),
+  togglePublish: (eventSlug, quizId, published) =>
+    api.put(`/${eventSlug}/quiz/${quizId}/publish`, { published }),
 
   // Admin: Update team score
-  updateScore: (eventSlug, quizId, teamId, score) =>
-    api.put(`/${eventSlug}/quiz/${quizId}/team/${teamId}/score`, { score }),
+  updateScore: (eventSlug, quizId, teamId, totalScore, correctAnswers) =>
+    api.put(`/${eventSlug}/quiz/${quizId}/team/${teamId}/score`, {
+      totalScore,
+      ...(correctAnswers !== undefined ? { correctAnswers } : {}),
+    }),
 };
 
 export default quizzesApi;

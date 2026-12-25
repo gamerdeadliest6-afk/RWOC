@@ -19,12 +19,6 @@ export default function AdminDashboard() {
   const [view, setView] = useState("list"); // list, create, report
   const [reportQuizId, setReportQuizId] = useState(null);
 
-  useEffect(() => {
-    if (activeTab === "quiz1" && eventSlug) {
-      fetchQuizzes();
-    }
-  }, [activeTab, eventSlug]);
-
   const fetchQuizzes = async () => {
     if (!eventSlug) return;
     try {
@@ -35,6 +29,12 @@ export default function AdminDashboard() {
       showError("Failed to fetch quizzes");
     }
   };
+
+  useEffect(() => {
+    if (activeTab === "quiz1" && eventSlug) {
+      fetchQuizzes();
+    }
+  }, [activeTab, eventSlug]);
 
   const fetchTeams = async () => {
     if (!eventSlug) return;

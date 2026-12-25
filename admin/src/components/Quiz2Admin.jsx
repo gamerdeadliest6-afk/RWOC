@@ -1127,7 +1127,10 @@ const Quiz2Admin = () => {
                           variant="ghost"
                           size="sm"
                           onClick={() =>
-                            handleViewTeamAnswers(entry.teamId?._id)
+                            handleViewTeamAnswersREST(
+                              activeQuizId,
+                              entry.teamId?._id,
+                            )
                           }
                           title="View team's answers"
                           className="h-6 w-6 sm:h-8 sm:w-8"

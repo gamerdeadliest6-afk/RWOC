@@ -289,12 +289,14 @@ func main() {
 			r.Route("/submissions", func(r chi.Router) {
 				r.Get("/rankings", submissionHandler.GetFinalRankings)
 
+				// Readable by Admin OR Qualified Team
+				r.With(middleware.FlexibleAuth, middleware.RequireAdminOrQualifiedTeam(3)).Get("/{id}", submissionHandler.GetSubmissionByID)
+
 				// Participant actions
 				r.Group(func(r chi.Router) {
 					r.Use(middleware.TeamAuth)
 					r.Use(middleware.RequireRoundQualification(3))
 					r.Post("/", submissionHandler.CreateSubmission)
-					r.Get("/{id}", submissionHandler.GetSubmissionByID)
 					r.Get("/team", submissionHandler.GetTeamSubmission)
 					r.Put("/{id}", submissionHandler.UpdateSubmissionHandler)
 					r.Post("/{id}/submit", submissionHandler.SubmitForReviewHandler)

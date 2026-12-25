@@ -200,7 +200,7 @@ export function useAdminQuizSocketV2({ quizId, onError }) {
         if (!quizId) return;
 
         const backendUrl = import.meta.env.VITE_BACKEND_URL || "http://localhost:5000/api";
-        const baseUrl = backendUrl.replace(/\/api\/?$/, "");
+        const baseUrl = backendUrl.replace(/\/api\/?$/, "").replace(/\/$/, "");
         const wsUrl = baseUrl.replace(/^http/, "ws") + "/ws";
 
         let reconnectTimeout;

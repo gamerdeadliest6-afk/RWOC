@@ -166,7 +166,7 @@ export function useQuizSocketV2({ quizId, teamId, onError }: UseQuizSocketV2Opti
         if (!quizId || !teamId) return;
 
         const backendUrl = process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api';
-        const baseUrl = backendUrl.replace(/\/api\/?$/, '');
+        const baseUrl = backendUrl.replace(/\/api\/?$/, '').replace(/\/$/, '');
         const wsUrl = baseUrl.replace(/^http/, 'ws') + '/ws';
 
         let reconnectTimeout: NodeJS.Timeout;
